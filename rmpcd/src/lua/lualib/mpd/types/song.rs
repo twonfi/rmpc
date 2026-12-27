@@ -36,6 +36,10 @@ pub struct Song {
     pub comment: Option<MetadataTag>,
     pub disc: Option<MetadataTag>,
     pub label: Option<MetadataTag>,
+    pub arranger: Option<MetadataTag>,
+    pub arranger_sort: Option<MetadataTag>,
+    pub english_artist: Option<MetadataTag>,
+    pub english_title: Option<MetadataTag>,
     pub musicbrainz_artistid: Option<MetadataTag>,
     pub musicbrainz_albumid: Option<MetadataTag>,
     pub musicbrainz_albumartistid: Option<MetadataTag>,
@@ -82,6 +86,10 @@ impl From<MpdSong> for Song {
             comment: value.metadata.remove("comment").to_metadata_tag(),
             disc: value.metadata.remove("disc").to_metadata_tag(),
             label: value.metadata.remove("label").to_metadata_tag(),
+            arranger: value.metadata.remove("arranger").to_metadata_tag(),
+            arranger_sort: value.metadata.remove("arranger_sort").to_metadata_tag(),
+            english_artist: value.metadata.remove("english_artist").to_metadata_tag(),
+            english_title: value.metadata.remove("english_title").to_metadata_tag(),
             musicbrainz_artistid: value.metadata.remove("musicbrainz_artistid").to_metadata_tag(),
             musicbrainz_albumid: value.metadata.remove("musicbrainz_albumid").to_metadata_tag(),
             musicbrainz_albumartistid: value
@@ -139,6 +147,10 @@ impl From<&MpdSong> for Song {
             comment: value.metadata.get("comment").to_metadata_tag(),
             disc: value.metadata.get("disc").to_metadata_tag(),
             label: value.metadata.get("label").to_metadata_tag(),
+            arranger: value.metadata.get("arranger").to_metadata_tag(),
+            arranger_sort: value.metadata.get("arranger_sort").to_metadata_tag(),
+            english_artist: value.metadata.get("english_artist").to_metadata_tag(),
+            english_title: value.metadata.get("english_title").to_metadata_tag(),
             musicbrainz_artistid: value.metadata.get("musicbrainz_artistid").to_metadata_tag(),
             musicbrainz_albumid: value.metadata.get("musicbrainz_albumid").to_metadata_tag(),
             musicbrainz_albumartistid: value
@@ -197,6 +209,10 @@ impl UserData for Song {
         fields.add_field_method_get("comment", |_, this| Ok(this.comment.clone()));
         fields.add_field_method_get("disc", |_, this| Ok(this.disc.clone()));
         fields.add_field_method_get("label", |_, this| Ok(this.label.clone()));
+        fields.add_field_method_get("arranger", |_, this| Ok(this.arranger.clone()));
+        fields.add_field_method_get("arranger_sort", |_, this| Ok(this.arranger_sort.clone()));
+        fields.add_field_method_get("english_artist", |_, this| Ok(this.english_artist.clone()));
+        fields.add_field_method_get("english_title", |_, this| Ok(this.english_title.clone()));
         fields.add_field_method_get("musicbrainz_artist_id", |_, this| {
             Ok(this.musicbrainz_artistid.clone())
         });
